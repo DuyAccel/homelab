@@ -24,18 +24,6 @@ spec:
   patches:
     - target:
         kind: Gateway
-        name: eastwest-gateway
-      patch: |-
-        apiVersion: gateway.networking.k8s.io/v1
-        kind: Gateway
-        metadata:
-          name: eastwest-gateway
-          labels:
-            topology.istio.io/network: network-homelab
-          annotations:
-            io.cilium/lb-ipam-ips: 192.168.10.254
-    - target:
-        kind: Gateway
         name: http-gateway
       patch: |-
         apiVersion: gateway.networking.k8s.io/v1

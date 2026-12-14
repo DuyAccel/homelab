@@ -1,0 +1,19 @@
+# Khai báo tường minh East-West Gateway của network-edge (thay cho MeshNetworks.gateways).
+# Gateway eastwest-gateway của edge không còn gắn nhãn network, nên đây là nguồn duy nhất
+# để istiod homelab biết cách vào network-edge.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: remote-network-edge
+  namespace: istio-system
+  labels:
+    topology.istio.io/network: network-edge
+spec:
+  gatewayClassName: istio-remote
+  addresses:
+    - type: IPAddress
+      value: 172.21.10.10 # IP NetBird của VPS
+  listeners:
+    - name: mesh
+      port: 31008 # NodePort eastwest-gateway-nodeport (stacks/edge/networking/nodeport-services.yaml)
+      protocol: HBONE

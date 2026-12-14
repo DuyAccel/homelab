@@ -1,0 +1,31 @@
+# /etc/rancher/k3s/config.yaml
+
+write-kubeconfig-mode: "0644"
+
+############################
+# Node
+############################
+node-name: "master-01"
+
+############################
+# Network interface cố định
+############################
+node-ip: "172.21.10.10"
+advertise-address: "172.21.10.10"
+bind-address: "172.21.10.10"
+
+############################
+# Disable mặc định để dùng Cilium
+############################
+disable:
+  - servicelb
+  - traefik
+
+cluster-cidr: 10.42.0.0/16
+service-cidr: 10.43.0.0/16
+
+############################
+# Chỉ mở NodePort trên loopback (HAProxy) và overlay NetBird, không mở ra Internet
+############################
+kube-proxy-arg:
+  - "nodeport-addresses=127.0.0.0/8,172.21.10.0/24"

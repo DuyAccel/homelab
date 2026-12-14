@@ -6,6 +6,10 @@ kind: Gateway
 metadata:
   name: remote-network-edge
   namespace: istio-system
+  annotations:
+    # ztunnel kiểm tra SAN của gateway đích. Mặc định class istio-remote dùng SA
+    # "<name>-istio-remote"; East-West GW thật chạy bằng SA eastwest-gateway.
+    gateway.istio.io/service-account: eastwest-gateway
   labels:
     topology.istio.io/network: network-edge
 spec:

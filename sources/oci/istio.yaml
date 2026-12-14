@@ -1,0 +1,44 @@
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: istio-base
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: oci://gcr.io/istio-release/charts/base
+  ref:
+    semver: "1.30.x"
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: istio-cni
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: oci://gcr.io/istio-release/charts/cni
+  ref:
+    semver: "1.30.x"
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: istio-istiod
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: oci://gcr.io/istio-release/charts/istiod
+  ref:
+    semver: "1.30.x"
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: istio-ztunnel
+  namespace: flux-system
+spec:
+  interval: 24h
+  url: oci://gcr.io/istio-release/charts/ztunnel
+  ref:
+    semver: "1.30.x"

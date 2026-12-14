@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - longhorn.yaml
-  - istio.yaml
   - openebs.yaml
   - cnpg.yaml
   - grafana.yaml

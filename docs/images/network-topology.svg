@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="910" viewBox="0 0 1400 910" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+    <marker id="a-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c084fc"/></marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+    <style>
+      .t  { fill:#e2e8f0; font-size:14px; font-weight:600; }
+      .h  { fill:#f8fafc; font-size:20px; font-weight:700; }
+      .s  { fill:#94a3b8; font-size:12px; }
+      .m  { fill:#cbd5e1; font-size:12px; font-family: Consolas, Menlo, monospace; }
+      .sec{ fill:#64748b; font-size:11px; font-weight:700; letter-spacing:1.2px; }
+      .box{ fill:#1e293b; stroke:#475569; stroke-width:1.2; }
+      .ew { fill:#3b1d0a; stroke:#fb923c; stroke-width:1.8; }
+      .obs{ fill:#0b2b2a; stroke:#2dd4bf; stroke-width:1.4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="910" rx="18" fill="#0f172a"/>
+  <text x="700" y="38" text-anchor="middle" class="h" font-size="22">k8s-homelab · Multi-Cluster Mesh &amp; Observability</text>
+  <text x="700" y="60" text-anchor="middle" class="s">Istio Ambient multi-network (duynch-mesh) · telemetry của cả hai cluster tập trung về homelab</text>
+
+  <!-- ================= EDGE CLUSTER ================= -->
+  <rect x="30" y="80" width="190" height="40" rx="8" class="box" stroke="#60a5fa"/>
+  <text x="45" y="105" class="t">Internet · HTTPS 443</text>
+
+  <rect x="30" y="135" width="500" height="625" rx="14" fill="#12233f" stroke="#3b82f6" stroke-width="2"/>
+  <text x="250" y="162" class="h">edge-vps</text>
+  <text x="250" y="181" class="s">network-edge · k3s single-node (VPS)</text>
+
+  <text x="50" y="205" class="sec">INGRESS</text>
+  <rect x="50" y="212" width="135" height="50" rx="8" class="box"/>
+  <text x="62" y="233" class="t">HAProxy</text>
+  <text x="62" y="251" class="s">host · PROXY v2</text>
+  <rect x="200" y="212" width="150" height="50" rx="8" class="box"/>
+  <text x="212" y="233" class="t">external-gateway</text>
+  <text x="212" y="251" class="s">Istio ingress</text>
+  <rect x="365" y="212" width="150" height="50" rx="8" class="box"/>
+  <text x="377" y="233" class="t">Workloads</text>
+  <text x="377" y="251" class="s">duynch.com · api</text>
+
+  <text x="50" y="290" class="sec">ISTIO AMBIENT</text>
+  <rect x="50" y="298" width="135" height="56" rx="8" class="box" stroke="#c084fc"/>
+  <text x="62" y="321" class="t">istiod</text>
+  <text x="62" y="340" class="s">remote: homelab</text>
+  <rect x="200" y="298" width="120" height="56" rx="8" class="box"/>
+  <text x="212" y="321" class="t">ztunnel</text>
+  <text x="212" y="340" class="s">L4 mTLS · HBONE</text>
+  <rect x="335" y="298" width="180" height="56" rx="8" class="ew"/>
+  <text x="347" y="321" class="t">East-West Gateway</text>
+  <text x="347" y="340" class="m">172.21.10.10:31008</text>
+
+  <text x="50" y="385" class="sec">OBSERVABILITY · COLLECTORS</text>
+  <rect x="50" y="393" width="150" height="66" rx="8" class="obs"/>
+  <text x="62" y="415" class="t">alloy-metrics</text>
+  <text x="62" y="432" class="s">cluster + host metrics</text>
+  <text x="62" y="448" class="s">KSM · node-exporter</text>
+  <rect x="210" y="393" width="135" height="66" rx="8" class="obs"/>
+  <text x="222" y="415" class="t">alloy-logs</text>
+  <text x="222" y="432" class="s">pod logs</text>
+  <rect x="355" y="393" width="160" height="66" rx="8" class="obs"/>
+  <text x="367" y="415" class="t">otel-collector</text>
+  <text x="367" y="432" class="s">OTLP traces</text>
+  <text x="367" y="448" class="s">→ spanmetrics</text>
+
+    <rect x="50" y="496" width="465" height="110" rx="8" fill="#0b2b2a" stroke="#2dd4bf" stroke-dasharray="6 4"/>
+  <text x="65" y="517" class="sec" fill="#5eead4">GLOBAL SERVICES · STUB (KHÔNG ENDPOINT)</text>
+  <text x="65" y="540" class="m">victoria-metrics-…-server:8428</text>
+  <text x="330" y="540" class="s">← alloy-metrics, otel</text>
+  <text x="65" y="559" class="m">loki-gateway:80</text>
+  <text x="330" y="559" class="s">← alloy-logs</text>
+  <text x="65" y="578" class="m">tempo:4317</text>
+  <text x="330" y="578" class="s">← otel-collector</text>
+  <text x="65" y="598" class="s">istio.io/global=true → ztunnel chuyển tới endpoint ở homelab</text>
+
+  <line x1="125" y1="459" x2="125" y2="494" stroke="#2dd4bf" stroke-width="2" marker-end="url(#a-teal)"/>
+  <line x1="277" y1="459" x2="277" y2="494" stroke="#2dd4bf" stroke-width="2" marker-end="url(#a-teal)"/>
+  <line x1="435" y1="459" x2="435" y2="494" stroke="#2dd4bf" stroke-width="2" marker-end="url(#a-teal)"/>
+
+  <text x="50" y="632" class="sec">PLATFORM</text>
+  <rect x="50" y="640" width="465" height="44" rx="8" class="box"/>
+  <text x="65" y="667" class="s">cert-manager (ACME) · local-path · NodePort chỉ trên loopback + overlay</text>
+
+  <!-- ingress arrows -->
+  <polyline points="38,120 38,237 48,237" fill="none" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#a-blue)"/>
+  <line x1="185" y1="237" x2="198" y2="237" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#a-blue)"/>
+  <line x1="350" y1="237" x2="363" y2="237" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#a-blue)"/>
+
+  <!-- ================= HOMELAB CLUSTER ================= -->
+  <rect x="870" y="135" width="500" height="625" rx="14" fill="#0f2a1c" stroke="#22c55e" stroke-width="2"/>
+  <text x="890" y="162" class="h">homelab</text>
+  <text x="890" y="181" class="s">network-homelab · bare-metal · Cilium eBPF (L2 LB 192.168.10.240/28)</text>
+
+  <text x="890" y="205" class="sec">INTERNAL GATEWAYS · API</text>
+  <rect x="890" y="212" width="150" height="50" rx="8" class="box"/>
+  <text x="902" y="233" class="t">http-gateway</text>
+  <text x="902" y="251" class="m">.240 *.duynch.lab</text>
+  <rect x="1050" y="212" width="150" height="50" rx="8" class="box"/>
+  <text x="1062" y="233" class="t">iam-gateway</text>
+  <text x="1062" y="251" class="m">.241 Keycloak</text>
+  <rect x="1210" y="212" width="145" height="50" rx="8" class="box" stroke="#c084fc"/>
+  <text x="1222" y="233" class="t">kube-apiserver</text>
+  <text x="1222" y="251" class="m">.50:6443</text>
+
+  <text x="890" y="290" class="sec">ISTIO AMBIENT</text>
+  <rect x="890" y="298" width="180" height="56" rx="8" class="ew"/>
+  <text x="902" y="321" class="t">East-West Gateway</text>
+  <text x="902" y="340" class="m">192.168.10.254:15008</text>
+  <rect x="1080" y="298" width="120" height="56" rx="8" class="box"/>
+  <text x="1092" y="321" class="t">ztunnel</text>
+  <text x="1092" y="340" class="s">L4 mTLS · HBONE</text>
+  <rect x="1210" y="298" width="145" height="56" rx="8" class="box" stroke="#c084fc"/>
+  <text x="1222" y="321" class="t">istiod</text>
+  <text x="1222" y="340" class="s">remote: edge-vps</text>
+
+  <text x="890" y="385" class="sec">OBSERVABILITY · BACKENDS (istio.io/global)</text>
+  <rect x="885" y="393" width="475" height="213" rx="10" fill="#082220" stroke="#2dd4bf" stroke-width="2"/>
+  <rect x="897" y="405" width="225" height="56" rx="8" class="obs"/>
+  <text x="909" y="428" class="t">VictoriaMetrics</text>
+  <text x="909" y="447" class="s">metrics · remote-write :8428</text>
+  <rect x="1132" y="405" width="216" height="56" rx="8" class="obs"/>
+  <text x="1144" y="428" class="t">Loki</text>
+  <text x="1144" y="447" class="s">logs · gateway :80</text>
+  <rect x="897" y="471" width="225" height="56" rx="8" class="obs"/>
+  <text x="909" y="494" class="t">Tempo</text>
+  <text x="909" y="513" class="s">traces · OTLP :4317 · S3 Garage</text>
+  <rect x="1132" y="471" width="216" height="56" rx="8" class="obs" stroke="#facc15"/>
+  <text x="1144" y="494" class="t">Grafana</text>
+  <text x="1144" y="513" class="s">monitoring.duynch.lab</text>
+  <rect x="897" y="537" width="451" height="58" rx="8" class="box"/>
+  <text x="909" y="558" class="t">Collectors tại chỗ</text>
+  <text x="909" y="577" class="s">alloy-metrics · alloy-logs · otel-collector · kepler → ghi thẳng backend</text>
+
+  <text x="890" y="632" class="sec">PLATFORM</text>
+  <rect x="890" y="640" width="465" height="44" rx="8" class="box"/>
+  <text x="905" y="667" class="s">Longhorn · OpenEBS · Garage S3 · CloudNative-PG · Keycloak · DbGate</text>
+
+  <!-- ================= MESH LINKS (middle) ================= -->
+  <rect x="560" y="140" width="280" height="62" rx="10" fill="#1e1530" stroke="#c084fc"/>
+  <text x="700" y="164" text-anchor="middle" class="t">duynch-mesh · shared root CA</text>
+  <text x="700" y="184" text-anchor="middle" class="s">cacerts (SOPS) · cùng trust domain</text>
+
+  <!-- control plane -->
+  <line x1="532" y1="252" x2="868" y2="252" stroke="#c084fc" stroke-width="2" stroke-dasharray="7 5" marker-start="url(#a-purple)" marker-end="url(#a-purple)"/>
+  <text x="700" y="232" text-anchor="middle" class="t" fill="#d8b4fe">Control plane</text>
+  <text x="700" y="272" text-anchor="middle" class="s">istiod ↔ kube-apiserver cụm kia :6443</text>
+
+  <!-- data plane HBONE -->
+  <line x1="517" y1="326" x2="888" y2="326" stroke="#fb923c" stroke-width="5" marker-start="url(#a-orange)" marker-end="url(#a-orange)"/>
+  <text x="700" y="312" text-anchor="middle" class="t" fill="#fdba74">Data plane · HBONE mTLS :15008</text>
+  <text x="700" y="348" text-anchor="middle" class="s">ztunnel → East-West GW của network đích</text>
+  <text x="700" y="366" text-anchor="middle" class="s" fill="#fbbf24">⚠ chiều homelab → edge: xem Known issues</text>
+
+  <!-- telemetry -->
+  <path d="M517,551 C640,551 700,470 883,470" fill="none" stroke="#2dd4bf" stroke-width="3.5" marker-end="url(#a-teal)"/>
+  <text x="700" y="455" text-anchor="middle" class="t" fill="#5eead4">Telemetry edge → homelab</text>
+  <text x="700" y="575" text-anchor="middle" class="s">metrics · logs · traces</text>
+  <text x="700" y="592" text-anchor="middle" class="s">đi trong HBONE qua East-West GW</text>
+
+  <!-- ================= UNDERLAY (secondary) ================= -->
+  <line x1="425" y1="760" x2="425" y2="790" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="980" y1="760" x2="980" y2="790" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="30" y="790" width="1340" height="62" rx="10" fill="#111827" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="48" y="814" class="sec">UNDERLAY · NETBIRD WIREGUARD OVERLAY 172.21.10.0/24</text>
+  <text x="48" y="836" class="s">VPS wt0 172.21.10.10  ·  Router ImmortalWrt 172.21.10.200 (routing peer → LAN 192.168.10.0/24)  ·  Admin: laptop .102, mobile .101  ·  ACL deny-by-default, control plane NetBird Cloud</text>
+
+  <!-- ================= LEGEND ================= -->
+  <g transform="translate(40,885)">
+    <line x1="0" y1="0" x2="34" y2="0" stroke="#fb923c" stroke-width="5"/>
+    <text x="42" y="4" class="s">Data plane HBONE</text>
+    <line x1="180" y1="0" x2="214" y2="0" stroke="#c084fc" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="222" y="4" class="s">Control plane Istio</text>
+    <line x1="370" y1="0" x2="404" y2="0" stroke="#2dd4bf" stroke-width="3.5"/>
+    <text x="412" y="4" class="s">Telemetry</text>
+    <line x1="510" y1="0" x2="544" y2="0" stroke="#60a5fa" stroke-width="2.5"/>
+    <text x="552" y="4" class="s">Traffic public</text>
+    <rect x="660" y="-8" width="16" height="16" rx="3" fill="#0b2b2a" stroke="#2dd4bf"/>
+    <text x="684" y="4" class="s">Thành phần observability</text>
+    <rect x="860" y="-8" width="16" height="16" rx="3" fill="#3b1d0a" stroke="#fb923c"/>
+    <text x="884" y="4" class="s">East-West Gateway</text>
+    <line x1="1030" y1="0" x2="1064" y2="0" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="1072" y="4" class="s">Underlay (NetBird)</text>
+  </g>
+</svg>

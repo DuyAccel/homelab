@@ -28,8 +28,8 @@ metadata:
 spec:
   type: NodePort
   externalTrafficPolicy: Local
-  externalIPs:
-    - 172.21.10.10
+  # Không dùng spec.externalIPs (deprecated). NodePort 31008 chỉ nghe trên loopback và
+  # overlay 172.21.10.0/24 nhờ kube-proxy --nodeport-addresses trên host.
   selector:
     gateway.networking.k8s.io/gateway-name: eastwest-gateway
   ports:

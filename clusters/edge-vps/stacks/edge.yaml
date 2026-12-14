@@ -23,14 +23,13 @@ spec:
         kind: Gateway
         metadata:
           name: eastwest-gateway
-          labels:
-            topology.istio.io/network: network-edge
+          # Không gắn nhãn topology.istio.io/network: nếu gắn, istiod homelab sẽ tự phát hiện
+          # gateway này qua status.addresses (ClusterIP, không route được từ homelab).
+          # Địa chỉ thật được khai báo tường minh bằng Gateway istio-remote ở cụm homelab
+          # (stacks/production/networking/remote-gateways.yaml). Pod vẫn nhận network-edge
+          # từ values global.network của istiod.
           annotations:
             networking.istio.io/service-type: ClusterIP
-        spec:
-          addresses:
-            - type: IPAddress
-              value: 172.21.10.10
     - target:
         kind: Gateway
         name: external-gateway

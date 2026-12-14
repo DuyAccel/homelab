@@ -1,0 +1,20 @@
+# Khai báo tường minh East-West Gateway của các network khác mà cụm edge-vps cần tới.
+# Đây là cách ambient mode thay cho MeshNetworks.gateways: istiod (ambient) chỉ đọc
+# Gateway class `istio-remote` (cụm local) và `istio-east-west` (cụm remote), không đọc meshNetworks.
+# Istio không deploy gì cho class này; status.addresses được sao chép từ spec.addresses.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: remote-network-homelab
+  namespace: istio-system
+  labels:
+    topology.istio.io/network: network-homelab
+spec:
+  gatewayClassName: istio-remote
+  addresses:
+    - type: IPAddress
+      value: 192.168.10.254 # East-West GW homelab (Cilium L2 LB), đi qua NetBird routing peer
+  listeners:
+    - name: mesh
+      port: 15008
+      protocol: HBONE

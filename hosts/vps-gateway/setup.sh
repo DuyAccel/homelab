@@ -58,6 +58,8 @@ systemctl enable --now haproxy && systemctl reload haproxy
 echo "==> 6. k3s"
 install -d /etc/rancher/k3s /etc/systemd/system/k3s.service.d
 install -m 0600 k3s/config.yaml /etc/rancher/k3s/config.yaml
+# Upstream DNS cho CoreDNS, độc lập với /etc/resolv.conf của host (NetBird có thể ghi đè file đó).
+printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > /etc/rancher/k3s/resolv.conf
 install -m 0644 systemd/k3s-after-netbird.conf /etc/systemd/system/k3s.service.d/10-after-netbird.conf
 systemctl daemon-reload
 if ! command -v k3s >/dev/null; then

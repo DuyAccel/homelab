@@ -25,6 +25,14 @@ cluster-cidr: 10.42.0.0/16
 service-cidr: 10.43.0.0/16
 
 ############################
+# DNS upstream cố định cho CoreDNS (và pod dnsPolicy: Default)
+############################
+# Kubelet chép resolv.conf vào pod lúc tạo pod. Nếu trỏ vào /etc/resolv.conf của host, CoreDNS
+# giữ resolver mà NetBird từng ghi (172.21.10.10, search duynch.lab) kể cả khi host đã đổi lại,
+# và mọi lookup ra ngoài bị SERVFAIL ("server misbehaving") cho tới khi restart CoreDNS.
+resolv-conf: /etc/rancher/k3s/resolv.conf
+
+############################
 # Chỉ mở NodePort trên loopback (HAProxy) và overlay NetBird, không mở ra Internet
 ############################
 kube-proxy-arg:

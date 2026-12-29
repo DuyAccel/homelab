@@ -19,7 +19,7 @@ labels:
 images:
   - name: placeholder-image
     newName: ghcr.io/duyaccel/duynch
-    newTag: sha-18bf280
+    newTag: sha-1f713c1
 
 patches:
   # Patch the HTTPRoute to set the production hostnames
